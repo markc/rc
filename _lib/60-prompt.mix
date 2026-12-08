@@ -1,6 +1,6 @@
 -- 60-prompt.mix — interactive REPL prompt.
--- Honours $LABEL and $COLOR; user can override them from
--- ~/.mixrc after the toolkit glob completes.
+-- Honours $LABEL; $COLOR selects ANSI outside MixViu Term. User can
+-- replace prompt() in ~/.mixrc to choose explicit ANSI in any terminal.
 
 -- Defaults. Plain assignment (no `if $X == nil` defensive form) —
 -- Mix treats undefined sigil reads as runtime errors, so the variable
