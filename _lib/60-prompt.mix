@@ -11,5 +11,10 @@ $LABEL = hostname()
 function prompt()
     -- "\~" escapes the leading-tilde lex-expansion (else "~" → $HOME)
     $dir = replace(cwd(), env("HOME"), "\~")
+    -- Term resolves uncoloured prompt cells through its live scheme accent.
+    -- A user replacement prompt() that emits ANSI retains those colours.
+    if env("TERM_PROGRAM") == "MixViu-Term" then
+        return "${LABEL} ${dir} "
+    end
     return "\e[1;${COLOR}m${LABEL} ${dir}\e[0m "
 end
